@@ -26,7 +26,7 @@ guide are downloaded straight from your provider's addresses and stored on the d
 - **Stream info**: quality, codec, bitrate, frames per second, audio tracks; channel check (is the link alive),
   speed to the channel server, DNS check.
 - **Parental control**: a PIN for categories and channels.
-- **Appearance**: dark and light themes, four colour schemes, English and Russian UI.
+- **Appearance**: dark and light themes, four colour schemes; UI in English, Russian, German, Polish, Spanish and Lithuanian.
 - **Phone**: portrait mode (video on top, list below), brightness and volume gestures, seeking with a finger.
 
 ## Install
