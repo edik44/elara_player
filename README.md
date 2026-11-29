@@ -4,8 +4,8 @@
 
 **Русский** · [English](README.en.md)
 
-Бесплатный плеер для ваших плейлистов IPTV (M3U / M3U8) на телевизорах **LG webOS** и устройствах **Android**:
-приставки Android TV, телефоны, планшеты. Без рекламы, без регистрации, без своего сервера: плейлист
+Бесплатный плеер для ваших плейлистов IPTV (M3U / M3U8) на телевизорах **LG webOS**, устройствах **Android**
+(приставки Android TV, телефоны, планшеты) и компьютерах **Windows**. Без рекламы, без регистрации, без своего сервера: плейлист
 и программа передач скачиваются прямо с адресов провайдера и хранятся на устройстве.
 
 > Каналов в плеере нет. Плейлист вы берёте у своего провайдера IPTV.
@@ -40,6 +40,9 @@
 [Releases](https://github.com/edik44/elara_player/releases). Разрешите установку из неизвестных источников
 и откройте файл. Публикация в Google Play — позже.
 
+**Windows 10 (версия 1809 и новее) и Windows 11.** Из
+[Microsoft Store](https://apps.microsoft.com/detail/9N19S3F8X282).
+
 **Первый запуск.** «+ Добавить плейлист» → ссылка от провайдера (начинается с http:// или https://).
 Программа передач берётся из плейлиста (`url-tvg`) или выбирается в «Каталоге программ».
 На телевизоре длинную ссылку удобнее передать с ПК одной командой — см. раздел «Справка» в плеере.
@@ -49,10 +52,10 @@
 Плеер бесплатный и останется бесплатным. Если он вам полезен, можно поддержать разработку любой суммой.
 С телевизора — наведите камеру телефона на QR-код.
 
-| Россия · карта, СБП, T-Pay | Другие страны · карта, PayPal |
-|:--:|:--:|
-| [CloudTips](https://pay.cloudtips.ru/p/2a751414) | [lava.top](https://app.lava.top/1790224595?donate=open) |
-| <img src="img/qr_cloudtips.png" width="180" alt="QR CloudTips"> | <img src="img/qr_lava.png" width="180" alt="QR lava.top"> |
+| Россия · карта, СБП, T-Pay | Другие страны · карта, PayPal | Stripe · карта, Google Pay, Revolut Pay, BLIK, iDEAL и другие |
+|:--:|:--:|:--:|
+| [CloudTips](https://pay.cloudtips.ru/p/2a751414) | [lava.top](https://app.lava.top/1790224595?donate=open) | [Stripe](https://donate.stripe.com/00w00l8dDeHM3j9gR7aVa00) |
+| <img src="img/qr_cloudtips.png" width="180" alt="QR CloudTips"> | <img src="img/qr_lava.png" width="180" alt="QR lava.top"> | <img src="img/qr_stripe.png" width="180" alt="QR Stripe"> |
 
 Криптовалюта — **только USDT и только в указанной сети**, иначе перевод потеряется:
 

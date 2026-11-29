@@ -4,8 +4,8 @@
 
 [Русский](README.md) · **English**
 
-A free player for your own IPTV playlists (M3U / M3U8) on **LG webOS** TVs and **Android** devices:
-Android TV boxes, phones, tablets. No ads, no account, no server of its own: the playlist and the programme
+A free player for your own IPTV playlists (M3U / M3U8) on **LG webOS** TVs, **Android** devices
+(Android TV boxes, phones, tablets) and **Windows** PCs. No ads, no account, no server of its own: the playlist and the programme
 guide are downloaded straight from your provider's addresses and stored on the device.
 
 > The player contains no channels. You need a playlist from your IPTV provider.
@@ -40,6 +40,9 @@ Developer Mode: the *Developer Mode* app on the TV and `ares-install` from a PC.
 [Releases](https://github.com/edik44/elara_player/releases). Allow installation from unknown sources and open
 the file. Google Play — later.
 
+**Windows 10 (version 1809 or newer) and Windows 11.** From the
+[Microsoft Store](https://apps.microsoft.com/detail/9N19S3F8X282).
+
 **First start.** "+ Add playlist" → the URL from your provider (starting with http:// or https://).
 The programme guide comes from the playlist (`url-tvg`) or is chosen in the "Guide catalogue".
 On a TV a long URL is easier to send from a PC with one command — see "Help" inside the player.
@@ -49,10 +52,10 @@ On a TV a long URL is easier to send from a PC with one command — see "Help" i
 The player is free and will stay free. If you find it useful, you can support development with any amount.
 From a TV, point your phone camera at the QR code.
 
-| Other countries · card, PayPal | Russia · card, SBP, T-Pay |
-|:--:|:--:|
-| [lava.top](https://app.lava.top/1790224595?donate=open) | [CloudTips](https://pay.cloudtips.ru/p/2a751414) |
-| <img src="img/qr_lava.png" width="180" alt="QR lava.top"> | <img src="img/qr_cloudtips.png" width="180" alt="QR CloudTips"> |
+| Stripe · card, Google Pay, Revolut Pay, BLIK, iDEAL and more | Other countries · card, PayPal | Russia · card, SBP, T-Pay |
+|:--:|:--:|:--:|
+| [Stripe](https://donate.stripe.com/00w00l8dDeHM3j9gR7aVa00) | [lava.top](https://app.lava.top/1790224595?donate=open) | [CloudTips](https://pay.cloudtips.ru/p/2a751414) |
+| <img src="img/qr_stripe.png" width="180" alt="QR Stripe"> | <img src="img/qr_lava.png" width="180" alt="QR lava.top"> | <img src="img/qr_cloudtips.png" width="180" alt="QR CloudTips"> |
 
 Cryptocurrency — **USDT only and only on the listed network**, otherwise the transfer is lost:
 
