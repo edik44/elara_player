@@ -181,7 +181,8 @@ echo       %M_DL_SITE%
 set "IPK=%TEMP%\elara-iptv-player%SUF%.ipk"
 del "%IPK%" >nul 2>&1
 rem своё имя клиента: скачивания с именем curl сайт в статистику не берёт
-curl -L --fail --silent -A "ELARA-LG-Installer/1" -o "%IPK%" "%SITE%/dl/latest/%KIND%" 2>nul
+rem у части провайдеров большие файлы с сайта зависают на ~21 КБ: медленнее 2 КБ/с дольше 15 с - бросаем и идём на GitHub
+curl -L --fail --silent --connect-timeout 15 --speed-limit 2000 --speed-time 15 -A "ELARA-LG-Installer/1" -o "%IPK%" "%SITE%/dl/latest/%KIND%" 2>nul
 if errorlevel 1 goto dl_github
 call :big_enough "%IPK%"
 if not errorlevel 1 goto have_ipk
@@ -191,7 +192,7 @@ set "URL="
 for /f "usebackq delims=" %%u in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; $r = Invoke-RestMethod -UseBasicParsing 'https://api.github.com/repos/%REPO%/releases/latest'; ($r.assets | Where-Object { $_.name -match '^elara-iptv-player_[0-9.]+%SUF%\.ipk$' } | Select-Object -First 1).browser_download_url } catch { }"`) do set "URL=%%u"
 if not defined URL goto dl_fail
 for %%n in ("%URL%") do set "IPK=%TEMP%\%%~nxn"
-curl -L --fail --silent --show-error -o "%IPK%" "%URL%"
+curl -L --fail --silent --show-error --connect-timeout 15 --speed-limit 2000 --speed-time 15 -o "%IPK%" "%URL%"
 if errorlevel 1 goto dl_fail
 call :big_enough "%IPK%"
 if errorlevel 1 goto dl_fail
