@@ -31,10 +31,32 @@
 
 ## Установка
 
-**LG webOS (2021 года и новее, webOS 6+).** Пока плеера нет в LG Content Store, он ставится через режим
-разработчика: приложение *Developer Mode* на телевизоре, `ares-install` с ПК. Файл `.ipk` — в разделе
-[Releases](https://github.com/edik44/elara_player/releases). Инструкция по режиму разработчика —
-на [webostv.developer.lge.com](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app).
+**LG webOS (телевизоры 2018 года и новее, webOS 4+).** Плеер сейчас на рассмотрении в LG Content Store. Пока его
+там нет, он ставится через *Developer Mode* — официальный способ LG для тестирования приложений. Какую из версий
+выбрать (основная, 720p, webOS 4) — на странице [elaraplayer.com/lg](https://elaraplayer.com/lg).
+
+*Установка одним файлом (Windows 10 и 11).* Скрипт [`install_elara_lg.bat`](lg/install_elara_lg.bat) сам подключится
+к телевизору, выберет нужную версию и установит плеер. Архив со скриптом и инструкцией —
+[elara_lg_install.zip](https://github.com/edik44/elara_player/releases/latest/download/elara_lg_install.zip).
+
+1. На телевизоре установите приложение *Developer Mode* из LG Content Store и войдите в учётную запись LG Developer
+   (бесплатная, создаётся на [webostv.developer.lge.com](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app)).
+2. Включите *Dev Mode Status* — телевизор перезагрузится. Снова откройте Developer Mode и включите *Key Server*.
+3. На компьютере в той же сети распакуйте архив и запустите `install_elara_lg.bat`.
+4. Введите IP-адрес и Passphrase с экрана телевизора и ответьте на вопрос про экран.
+
+Что нужно знать:
+
+- Скрипт ставит на компьютер Node.js и webOS CLI — официальные инструменты LG. Если Node.js ставится впервые,
+  файл нужно запустить ещё раз.
+- Windows может предупредить о файле из интернета: у скрипта нет цифровой подписи. Его текст можно прочитать
+  [здесь](lg/install_elara_lg.bat) до запуска.
+- Приложения из Developer Mode работают, пока идёт сессия — до 1000 часов. Продлевайте её кнопкой *EXTEND*
+  в приложении Developer Mode: когда сессия закончится, телевизор удалит плеер.
+- Чтобы обновить плеер, запустите файл ещё раз.
+
+*Вручную, а также на Mac и Linux:* файл `.ipk` из раздела [Releases](https://github.com/edik44/elara_player/releases)
+и `ares-install` из webOS CLI или webOS Dev Manager.
 
 **Android 6+ (приставки Android TV, телефоны, планшеты).** APK — в разделе
 [Releases](https://github.com/edik44/elara_player/releases). Разрешите установку из неизвестных источников

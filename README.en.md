@@ -31,10 +31,32 @@ guide are downloaded straight from your provider's addresses and stored on the d
 
 ## Install
 
-**LG webOS (2021 and newer, webOS 6+).** Until the player is in the LG Content Store, it is installed through
-Developer Mode: the *Developer Mode* app on the TV and `ares-install` from a PC. The `.ipk` file is in
-[Releases](https://github.com/edik44/elara_player/releases). Developer Mode guide:
-[webostv.developer.lge.com](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app).
+**LG webOS (TVs from 2018 and newer, webOS 4+).** The player is under review in the LG Content Store. Until it is
+there, it is installed through *Developer Mode* — LG's official way to test apps. Which version to pick (main, 720p,
+webOS 4) is explained at [elaraplayer.com/lg](https://elaraplayer.com/lg).
+
+*One-file install (Windows 10 and 11).* The [`install_elara_lg.bat`](lg/install_elara_lg.bat) script connects to the TV,
+picks the right version and installs the player. The archive with the script and a guide:
+[elara_lg_install.zip](https://github.com/edik44/elara_player/releases/latest/download/elara_lg_install.zip).
+
+1. On the TV, install the *Developer Mode* app from the LG Content Store and sign in to an LG Developer account
+   (free, create one at [webostv.developer.lge.com](https://webostv.developer.lge.com/develop/getting-started/developer-mode-app)).
+2. Turn on *Dev Mode Status* — the TV will restart. Open Developer Mode again and turn on *Key Server*.
+3. On a computer on the same network, unpack the archive and run `install_elara_lg.bat`.
+4. Type the IP address and the Passphrase from the TV screen and answer the question about the screen.
+
+Good to know:
+
+- The script installs Node.js and webOS CLI on the computer — LG's official tools. If Node.js is installed for the
+  first time, run the file once more.
+- Windows may warn about a file from the internet: the script has no digital signature. You can read its text
+  [here](lg/install_elara_lg.bat) before running it.
+- Apps installed via Developer Mode work while the session lasts — up to 1000 hours. Extend it with the *EXTEND*
+  button in the Developer Mode app: when the session ends, the TV removes the player.
+- To update the player, run the file again.
+
+*Manually, and on Mac or Linux:* the `.ipk` file from [Releases](https://github.com/edik44/elara_player/releases)
+and `ares-install` from webOS CLI or webOS Dev Manager.
 
 **Android 6+ (Android TV boxes, phones, tablets).** The APK is in
 [Releases](https://github.com/edik44/elara_player/releases). Allow installation from unknown sources and open
