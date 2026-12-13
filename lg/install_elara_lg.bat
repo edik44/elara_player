@@ -8,7 +8,7 @@ rem  Запуск: двойной щелчок. Скрипт сам ставит
 rem  подключает телевизор, выбирает нужный файл ipk и устанавливает плеер.
 rem  Файл ipk: из папки рядом со скриптом; если его там нет - с elaraplayer.com,
 rem  запасной путь - последний выпуск на GitHub (edik44/elara_player).
-rem  Язык: русский на русской Windows, иначе английский (все тексты - внизу файла).
+rem  Язык: в начале меню, по умолчанию - по региону Windows (все тексты - внизу файла).
 rem ============================================================================
 set "DEV=elara_tv"
 set "APPID=com.edik44.iptvplayer"
@@ -22,8 +22,25 @@ set "CFG=%CFGDIR%\lg_tv.txt"
 
 set "L="
 if defined ELARA_LANG set "L=%ELARA_LANG%"
-if not defined L for /f "usebackq delims=" %%l in (`powershell -NoProfile -Command "(Get-UICulture).TwoLetterISOLanguageName"`) do set "L=%%l"
+if defined L goto lang_set
+rem По умолчанию - по формату региона Windows (Get-Culture): по языку интерфейса русская Windows с английским
+rem интерфейсом давала английский. Потом меню: Enter - язык по умолчанию, 1 или 2 - вручную (13.12).
+for /f "usebackq delims=" %%l in (`powershell -NoProfile -Command "(Get-Culture).TwoLetterISOLanguageName" ^<nul`) do set "L=%%l"
 if /i not "%L%"=="ru" set "L=en"
+:lang_menu
+echo.
+echo   Язык / Language:   1 - Русский   2 - English
+if /i "%L%"=="ru" (echo   Enter - Русский) else (echo   Enter - English)
+set "LANS="
+set /p "LANS=  > "
+if not defined LANS goto lang_set
+if "%LANS%"=="1" (set "L=ru" & goto lang_set)
+if "%LANS%"=="2" (set "L=en" & goto lang_set)
+echo   1 / 2 / Enter
+goto lang_menu
+:lang_set
+if /i not "%L%"=="ru" set "L=en"
+cls
 call :lang_%L%
 title %M_TITLE%
 
