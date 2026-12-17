@@ -27,7 +27,8 @@ GOOD TO KNOW
 - Apps installed via Developer Mode work while the session lasts (Remain Session, up to
   1000 hours). Extend it with the EXTEND button in the Developer Mode app: when the session
   ends, the TV removes the player and you will have to install it again with the same file.
-- To update the player, run install_elara_lg.bat again. The script remembers the TV address;
-  playlists and settings stay.
+- To update the player, run install_elara_lg.bat again. The script remembers the TV address
+  and key — no Passphrase needed; playlists and settings stay.
+- Script language: English, Russian, German or Polish — chosen at the start.
 
 Questions: elaraplayer@gmail.com, t.me/elara_player
