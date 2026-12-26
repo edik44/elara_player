@@ -4,12 +4,14 @@ ELARA IPTV Player — install on an LG TV via Developer Mode
 Developer Mode is LG's official way to test apps. While ELARA is under review
 in the LG Content Store, you can install the player this way.
 
-You need: a computer with Windows 10 or 11 and an LG TV (webOS 4 or newer) on the same network.
+You need: a computer with Windows 10 or 11 and an LG TV (webOS 3 or newer) on the same network.
 
 ON THE TV (once)
 1. Find and install the Developer Mode app in the LG Content Store.
 2. Open it and sign in to an LG Developer account
    (free: webostv.developer.lge.com → Sign In → Create Account).
+   The account must be for the same country as the TV (LG Services Country in the settings),
+   otherwise Developer Mode rejects the login and password.
 3. Turn on Dev Mode Status — the TV will restart.
 4. Open Developer Mode again and turn on Key Server.
    The screen shows the TV's IP address and a Passphrase (6 characters) — you will need them.

@@ -1,8 +1,8 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableExtensions
-set "INSTVER=2026.12.17"
-rem цвета - коды консоли Windows 10 и 11 (знак ESC берём из prompt $E)
+set "INSTVER=2026.12.25"
+rem цвета консоли (знак ESC - из prompt $E)
 for /f %%a in ('echo prompt $E ^| cmd') do set "ESC=%%a"
 set "_0=%ESC%[0m"
 set "_T=%ESC%[96m"
@@ -13,16 +13,12 @@ set "_R=%ESC%[91m"
 set "_D=%ESC%[90m"
 rem ============================================================================
 rem  ELARA IPTV Player: установка на телевизор LG (webOS) через Developer Mode.
-rem  ELARA IPTV Player: install on an LG TV (webOS) via Developer Mode.
 rem  Запуск: двойной щелчок. Скрипт сам ставит инструменты LG (webOS CLI),
 rem  подключает телевизор, выбирает нужный файл ipk и устанавливает плеер.
-rem  Файл ipk: из папки рядом со скриптом; если его там нет - с elaraplayer.com,
-rem  запасной путь - последний выпуск на GitHub (edik44/elara_player).
-rem  Язык (ru, en, de, pl): в начале меню, по умолчанию - по региону Windows (все тексты - внизу файла).
-rem  Версия - INSTVER (заголовок окна и экран); при правке - новая дата.
-rem    2026.12.17: Dev Mode Forever, ключ ТВ не стирается, de/pl, цвета.
+rem  Файл ipk: из папки рядом со скриптом, иначе с elaraplayer.com, запасной путь - GitHub.
+rem  webOS 3 (2016-2017): своя сборка _webos3; webOS 1 и 2 плеер не поддерживает.
+rem  Язык (ru, en, de, pl) - в начале меню; тексты - внизу файла.
 rem  Dev Mode Forever (lennylxx) - по желанию, с его GitHub, со сверкой SHA-256.
-rem  Пояснение - только здесь: на /lg и в README его нет (решение автора 17.12).
 rem ============================================================================
 set "DEV=elara_tv"
 set "APPID=com.edik44.iptvplayer"
@@ -40,7 +36,7 @@ set "DMF="
 set "L="
 if defined ELARA_LANG set "L=%ELARA_LANG%"
 if defined L goto lang_set
-rem язык по умолчанию - по региону Windows (Get-Culture), не по языку интерфейса; Enter - он, 1-4 - вручную
+rem язык по умолчанию - по региону Windows; Enter - он, 1-4 - вручную
 for /f "usebackq delims=" %%l in (`powershell -NoProfile -Command "(Get-Culture).TwoLetterISOLanguageName" ^<nul`) do set "L=%%l"
 if /i "%L%"=="ru" goto lang_menu
 if /i "%L%"=="de" goto lang_menu
@@ -79,6 +75,7 @@ echo   %_D%---------------------------------------------%_0%
 echo.
 echo   %_S%%M_PRE0%%_0%
 echo     %M_PRE1%
+echo     %_D%%M_PRE1B%%_0%
 echo     %M_PRE2%
 echo     %M_PRE3%
 echo     %M_PRE4%
@@ -125,8 +122,8 @@ rem ---------- 3. Телевизор ----------
 echo.
 echo %_S%[3/6] %M_TV%%_0%
 set "TRY=0"
-rem повторный запуск: адрес и ключ помним - Passphrase не спрашиваем
-rem ключ, полученный с телевизора (ares-novacom --getkey), webOS CLI хранит в папке .ssh пользователя
+rem повторный запуск: адрес и ключ помним
+rem ключ телевизора webOS CLI хранит в папке .ssh пользователя
 set "KEYF=%USERPROFILE%\.ssh\%DEV%_webos"
 set "SAVED="
 if exist "%CFG%" set /p SAVED=<"%CFG%"
@@ -136,7 +133,7 @@ set "IP="
 set /p "IP=      %M_SAME% "
 if not defined IP set "IP=%SAVED%"
 set "IP=%IP: =%"
-rem тот же адрес вручную = тот же ТВ (до 17.12 это стирало ключ)
+rem тот же адрес вручную = тот же ТВ
 if /i "%IP%"=="%SAVED%" goto try_key
 goto new_ip
 :first_time
@@ -159,7 +156,7 @@ call ares-device -i -d %DEV% > "%TMPF%" 2>&1
 findstr /i "sdkVersion" "%TMPF%" >nul 2>&1
 if not errorlevel 1 goto connected
 echo       %_S%%M_RECONNECT%%_0%
-rem причина - печатает PowerShell (угловые скобки в echo сломали бы cmd)
+rem причину печатает PowerShell (угловые скобки ломают echo)
 powershell -NoProfile -Command "Get-Content -LiteralPath '%TMPF%' | Select-String -Pattern 'err|fail|timeout|refused|denied' | Select-Object -First 1 | ForEach-Object { '      ' + $_.Line.Trim() }" <nul 2>nul
 :ask_pass
 set /a TRY+=1
@@ -173,7 +170,7 @@ call ares-setup-device -r %DEV% >nul 2>&1
 call ares-setup-device -a %DEV% -i "username=prisoner" -i "host=%IP%" -i "port=9922" >nul 2>&1
 echo.
 echo       %M_KEY%
-rem коды ошибок webOS CLI отрицательные (-1): "if errorlevel 1" их не ловит
+rem коды ошибок webOS CLI отрицательные: if errorlevel 1 их не ловит
 call ares-novacom --getkey --passphrase %PASS% -d %DEV%
 if not "%errorlevel%"=="0" goto key_fail
 :connected
@@ -196,17 +193,21 @@ if not errorlevel 1 goto conn_fail
 echo       %M_VER_UNK%
 echo         %M_VER_1%
 echo         %M_VER_2%
+echo         %M_VER_3%
 set "ANS=1"
 set /p "ANS=      %M_CHOICE% "
 set "MAJ=5"
 if "%ANS%"=="2" set "MAJ=4"
+if "%ANS%"=="3" set "MAJ=3"
 goto ver_done
 :have_ver
 echo       %_G%webOS SDK %SDK%%_0%
 :ver_done
 set "OLD="
 if %MAJ% LSS 5 set "OLD=_webos4"
-if %MAJ% LSS 4 echo       %_R%%M_WEBOS3%%_0%
+if %MAJ% LSS 4 set "OLD=_webos3"
+if %MAJ% LSS 3 goto too_old
+if "%OLD%"=="_webos3" echo       %_S%%M_WEBOS3%%_0%
 
 echo.
 echo       %M_SCR%
@@ -221,24 +222,31 @@ set "KIND=ipk"
 if "%SUF%"=="_720p" set "KIND=ipk720"
 if "%SUF%"=="_webos4" set "KIND=ipk4"
 if "%SUF%"=="_webos4_720p" set "KIND=ipk4_720"
+if "%SUF%"=="_webos3" set "KIND=ipk3"
+if "%SUF%"=="_webos3_720p" set "KIND=ipk3_720"
+rem на GitHub нет отдельного файла для webOS 4 - значит, обычный подходит и ей
+set "SUF2=%SUF%"
+if "%OLD%"=="_webos4" set "SUF2=%RES%"
 
 rem ---------- 5. Файл ipk ----------
 echo.
 echo %_S%[5/6] %M_FILE%%_0%
 set "IPK="
-for %%f in ("%HERE%elara-iptv-player_*%SUF%.ipk") do call :pick "%%~ff" "%%~nf"
+if "%OLD%"=="_webos3" for %%f in ("%HERE%*_webos3*%RES%*.ipk") do call :pick "%%~ff" "%%~nf"
+if not "%OLD%"=="_webos3" for %%f in ("%HERE%elara-iptv-player_*%SUF%.ipk") do call :pick "%%~ff" "%%~nf"
 if defined IPK goto have_ipk
+if "%OLD%"=="_webos3" goto dl_site
 rem в папке один-единственный ipk с другим именем - берём его
 set "CNT=0"
 for %%f in ("%HERE%*.ipk") do set /a CNT+=1
-if "%CNT%"=="1" for %%f in ("%HERE%*.ipk") do set "IPK=%%~ff"
+if "%CNT%"=="1" for %%f in ("%HERE%*.ipk") do echo %%~nf| findstr /i "_webos3" >nul 2>&1 || set "IPK=%%~ff"
 if defined IPK goto have_ipk
 
+:dl_site
 echo       %M_DL_SITE%
 set "IPK=%TEMP%\elara-iptv-player%SUF%.ipk"
 del "%IPK%" >nul 2>&1
-rem своё имя клиента: скачивания с именем curl сайт в статистику не берёт
-rem зависание на ~21 КБ у части провайдеров: медленнее 2 КБ/с 15 с - на GitHub
+rem своё имя клиента - для статистики сайта; медленнее 2 КБ/с 15 с - на GitHub
 curl -L --fail --silent --connect-timeout 15 --speed-limit 2000 --speed-time 15 -A "ELARA-LG-Installer/1" -o "%IPK%" "%SITE%/dl/latest/%KIND%" 2>nul
 if errorlevel 1 goto dl_github
 call :big_enough "%IPK%"
@@ -246,7 +254,7 @@ if not errorlevel 1 goto have_ipk
 :dl_github
 echo       %M_DL_GH%
 set "URL="
-for /f "usebackq delims=" %%u in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; $r = Invoke-RestMethod -UseBasicParsing 'https://api.github.com/repos/%REPO%/releases/latest'; ($r.assets | Where-Object { $_.name -match '^elara-iptv-player_[0-9.]+%SUF%\.ipk$' } | Select-Object -First 1).browser_download_url } catch { }"`) do set "URL=%%u"
+for /f "usebackq delims=" %%u in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; $r = Invoke-RestMethod -UseBasicParsing 'https://api.github.com/repos/%REPO%/releases/latest'; foreach ($s in '%SUF%', '%SUF2%') { $a = $r.assets | Where-Object { $_.name -match ('^elara-iptv-player_[0-9.]+' + $s + '\.ipk$') } | Select-Object -First 1; if ($a) { $a.browser_download_url; break } } } catch { }"`) do set "URL=%%u"
 if not defined URL goto dl_fail
 for %%n in ("%URL%") do set "IPK=%TEMP%\%%~nxn"
 curl -L --fail --silent --show-error --connect-timeout 15 --speed-limit 2000 --speed-time 15 -o "%IPK%" "%URL%"
@@ -255,7 +263,7 @@ call :big_enough "%IPK%"
 if errorlevel 1 goto dl_fail
 :have_ipk
 echo       %M_FILE_IS% %IPK%
-rem имя приложения берём из имени файла (com.xxx_версия_all.ipk), иначе остаётся основное
+rem имя приложения - из имени файла (com.xxx_версия_all.ipk), иначе основное
 set "PKG="
 for %%n in ("%IPK%") do for /f "tokens=1 delims=_" %%a in ("%%~nn") do set "PKG=%%a"
 if /i "%PKG:~0,4%"=="com." set "APPID=%PKG%"
@@ -275,7 +283,7 @@ echo.
 echo   %_B%%M_DONE%%_0%
 echo   %M_DONE_OPEN%
 
-rem ---------- Дополнительно: Dev Mode Forever (стороннее, по желанию; webOS 4 и новее) ----------
+rem ---------- Dev Mode Forever (стороннее, по желанию; webOS 4 и новее) ----------
 :dmf_step
 if not defined MAJ goto done_note
 if %MAJ% LSS 4 goto done_note
@@ -290,7 +298,7 @@ set "ANS="
 set /p "ANS=      %_S%%M_DMF_ASK%%_0% "
 if not "%ANS%"=="1" goto done_note
 echo       %M_DMF_DL%
-rem последний релиз автора: адрес ipk и его SHA-256 (поле digest у файла релиза на GitHub)
+rem последний релиз автора: адрес ipk и его SHA-256 (поле digest)
 set "DURL="
 set "DSHA="
 for /f "usebackq tokens=1,2" %%a in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "try { [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; $r = Invoke-RestMethod -UseBasicParsing 'https://api.github.com/repos/%DMF_REPO%/releases/latest'; $a = $r.assets | Where-Object { $_.name -match '^com\.lennylxx\.devmodeforever_[0-9.]+_all\.ipk$' } | Select-Object -First 1; if ($a -and $a.digest) { $a.browser_download_url + ' ' + ($a.digest -replace '^sha256:', '') } } catch { }" ^<nul`) do (
@@ -341,16 +349,21 @@ echo   %M_DMF_N3%
 echo   %M_NOTE4%
 goto finish
 
+rem ---------- webOS 1 и 2 ----------
+:too_old
+echo.
+echo   %_R%%M_OLD_F1%%_0%
+goto finish
+
 rem ---------- выбор файла: имя должно кончаться на версию + нужный хвост ----------
 :pick
-rem %2 - имя без расширения; без хвоста _webos4 не берём файл webOS 4,
-rem без хвоста _720p не берём файл 720p (маска *_720p.ipk подходит и к _webos4_720p)
-if not defined OLD echo %~2| findstr /i "_webos4" >nul 2>&1 && exit /b 0
+rem %2 - имя без расширения: без хвоста не берём файл webOS 3 и 4, без _720p - файл 720p
+if not defined OLD echo %~2| findstr /i "_webos3 _webos4" >nul 2>&1 && exit /b 0
 if not defined RES echo %~2| findstr /i "_720p" >nul 2>&1 && exit /b 0
 set "IPK=%~1"
 exit /b 0
 
-rem ---------- скачанный файл не обрезан: ipk весит около 1 МБ ----------
+rem ---------- скачанный файл не обрезан ----------
 :big_enough
 if not exist "%~1" exit /b 1
 if %~z1 LSS 300000 exit /b 1
@@ -405,6 +418,7 @@ rem ============================================================================
 set "M_TITLE=ELARA IPTV Player - установка на телевизор LG"
 set "M_PRE0=Перед началом на телевизоре:"
 set "M_PRE1=1. Откройте приложение Developer Mode и войдите в аккаунт LG."
+set "M_PRE1B=   Страна аккаунта - та же, что на телевизоре (LG Services Country)."
 set "M_PRE2=2. Включите Dev Mode Status (телевизор перезагрузится)."
 set "M_PRE3=3. Включите Key Server."
 set "M_PRE4=4. Телевизор и этот компьютер должны быть в одной сети."
@@ -432,8 +446,10 @@ set "M_VER=Узнаю версию webOS..."
 set "M_VER_UNK=Версию определить не удалось."
 set "M_VER_1=1 - телевизор 2020 года и новее (webOS 5 и выше)"
 set "M_VER_2=2 - телевизор 2018-2019 года (webOS 4)"
+set "M_VER_3=3 - телевизор 2016-2017 года (webOS 3)"
 set "M_CHOICE=Ваш вариант [1]:"
-set "M_WEBOS3=Внимание: webOS 3 и старше плеер не поддерживает - установка может не сработать."
+set "M_WEBOS3=webOS 3: тестовая версия плеера, возможны ошибки."
+set "M_OLD_F1=На телевизоре webOS 1 или 2 (2015 год и старше): плеер на нём не работает."
 set "M_SCR=Экран телевизора:"
 set "M_SCR_1=1 - Full HD или 4K (почти все телевизоры)"
 set "M_SCR_2=2 - HD Ready, 1366x768 (обычно 24-32 дюйма)"
@@ -489,6 +505,7 @@ exit /b 0
 set "M_TITLE=ELARA IPTV Player - install on an LG TV"
 set "M_PRE0=Before you start, on the TV:"
 set "M_PRE1=1. Open the Developer Mode app and sign in to your LG account."
+set "M_PRE1B=   Account country - the same as on the TV (LG Services Country)."
 set "M_PRE2=2. Turn on Dev Mode Status (the TV will restart)."
 set "M_PRE3=3. Turn on Key Server."
 set "M_PRE4=4. The TV and this computer must be on the same network."
@@ -516,8 +533,10 @@ set "M_VER=Checking the webOS version..."
 set "M_VER_UNK=Could not detect the version."
 set "M_VER_1=1 - TV from 2020 or newer (webOS 5 and up)"
 set "M_VER_2=2 - TV from 2018-2019 (webOS 4)"
+set "M_VER_3=3 - TV from 2016-2017 (webOS 3)"
 set "M_CHOICE=Your choice [1]:"
-set "M_WEBOS3=Note: webOS 3 and older are not supported - the install may fail."
+set "M_WEBOS3=webOS 3: a test version of the player, errors are possible."
+set "M_OLD_F1=This TV has webOS 1 or 2 (2015 or older): the player does not work on it."
 set "M_SCR=TV screen:"
 set "M_SCR_1=1 - Full HD or 4K (almost all TVs)"
 set "M_SCR_2=2 - HD Ready, 1366x768 (usually 24-32 inch)"
@@ -573,6 +592,7 @@ exit /b 0
 set "M_TITLE=ELARA IPTV Player - Installation auf einem LG-Fernseher"
 set "M_PRE0=Vorher am Fernseher:"
 set "M_PRE1=1. Öffnen Sie die App Developer Mode und melden Sie sich mit Ihrem LG-Konto an."
+set "M_PRE1B=   Land des Kontos - dasselbe wie am Fernseher (LG Services Country)."
 set "M_PRE2=2. Schalten Sie Dev Mode Status ein (der Fernseher startet neu)."
 set "M_PRE3=3. Schalten Sie Key Server ein."
 set "M_PRE4=4. Fernseher und dieser Computer müssen im selben Netzwerk sein."
@@ -600,8 +620,10 @@ set "M_VER=Ermittle die webOS-Version..."
 set "M_VER_UNK=Die Version konnte nicht ermittelt werden."
 set "M_VER_1=1 - Fernseher ab 2020 (webOS 5 und neuer)"
 set "M_VER_2=2 - Fernseher von 2018-2019 (webOS 4)"
+set "M_VER_3=3 - Fernseher von 2016-2017 (webOS 3)"
 set "M_CHOICE=Ihre Wahl [1]:"
-set "M_WEBOS3=Achtung: webOS 3 und älter wird nicht unterstützt - die Installation kann fehlschlagen."
+set "M_WEBOS3=webOS 3: Testversion des Players, Fehler sind möglich."
+set "M_OLD_F1=Der Fernseher hat webOS 1 oder 2 (2015 oder älter): Der Player läuft darauf nicht."
 set "M_SCR=Bildschirm des Fernsehers:"
 set "M_SCR_1=1 - Full HD oder 4K (fast alle Fernseher)"
 set "M_SCR_2=2 - HD Ready, 1366x768 (meist 24-32 Zoll)"
@@ -657,6 +679,7 @@ exit /b 0
 set "M_TITLE=ELARA IPTV Player - instalacja na telewizorze LG"
 set "M_PRE0=Najpierw na telewizorze:"
 set "M_PRE1=1. Otwórz aplikację Developer Mode i zaloguj się na konto LG."
+set "M_PRE1B=   Kraj konta - taki sam jak w telewizorze (LG Services Country)."
 set "M_PRE2=2. Włącz Dev Mode Status (telewizor uruchomi się ponownie)."
 set "M_PRE3=3. Włącz Key Server."
 set "M_PRE4=4. Telewizor i ten komputer muszą być w tej samej sieci."
@@ -684,8 +707,10 @@ set "M_VER=Sprawdzam wersję webOS..."
 set "M_VER_UNK=Nie udało się ustalić wersji."
 set "M_VER_1=1 - telewizor z 2020 roku lub nowszy (webOS 5 i wyżej)"
 set "M_VER_2=2 - telewizor z lat 2018-2019 (webOS 4)"
+set "M_VER_3=3 - telewizor z lat 2016-2017 (webOS 3)"
 set "M_CHOICE=Twój wybór [1]:"
-set "M_WEBOS3=Uwaga: webOS 3 i starsze nie są obsługiwane - instalacja może się nie udać."
+set "M_WEBOS3=webOS 3: wersja testowa odtwarzacza, możliwe są błędy."
+set "M_OLD_F1=Telewizor ma webOS 1 lub 2 (2015 rok i starsze): odtwarzacz na nim nie działa."
 set "M_SCR=Ekran telewizora:"
 set "M_SCR_1=1 - Full HD lub 4K (prawie wszystkie telewizory)"
 set "M_SCR_2=2 - HD Ready, 1366x768 (zwykle 24-32 cale)"

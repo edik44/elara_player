@@ -4,12 +4,14 @@
 Developer Mode ist der offizielle Weg von LG, Apps zu testen. Solange ELARA im
 LG Content Store geprüft wird, können Sie den Player auf diese Weise installieren.
 
-Sie brauchen: einen Computer mit Windows 10 oder 11 und einen LG-Fernseher (webOS 4 oder neuer) im selben Netzwerk.
+Sie brauchen: einen Computer mit Windows 10 oder 11 und einen LG-Fernseher (webOS 3 oder neuer) im selben Netzwerk.
 
 AM FERNSEHER (einmalig)
 1. Suchen und installieren Sie die App Developer Mode im LG Content Store.
 2. Öffnen Sie sie und melden Sie sich mit einem LG-Developer-Konto an
    (kostenlos: webostv.developer.lge.com → Sign In → Create Account).
+   Das Konto muss für dasselbe Land sein wie der Fernseher (LG Services Country in den
+   Einstellungen), sonst lehnt Developer Mode Login und Passwort ab.
 3. Schalten Sie Dev Mode Status ein — der Fernseher startet neu.
 4. Öffnen Sie Developer Mode erneut und schalten Sie Key Server ein.
    Auf dem Bildschirm stehen die IP-Adresse des Fernsehers und eine Passphrase (6 Zeichen) — Sie brauchen beides.
