@@ -1,0 +1,93 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="EuronewsEnglish.fr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/euronews-english.png" group-title="News",Euronews English
+https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
+#EXTINF:-1 tvg-id="AlJazeera.qa@English" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/al-jazeera-english.png" group-title="News",Al Jazeera English
+https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+#EXTINF:-1 tvg-id="France24.fr@English" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/france-24-english.png" group-title="News",France 24 English
+https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-id="EuronewsRussian.fr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/euronews-ru.png" group-title="News",Euronews Русский
+https://cdn-euronews.akamaized.net/live/eds/euronews-ru/25071/index.m3u8
+#EXTINF:-1 tvg-id="NHKWorldJapan.jp" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/nhk-world-japan.png" group-title="News",NHK World-Japan
+https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
+#EXTINF:-1 tvg-id="TRTWorld.tr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/trt-world.png" group-title="News",TRT World
+https://tv-trtworld.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="AfricanewsEnglish.fr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/africanews-english.png" group-title="News",Africanews English
+https://cdn-euronews.akamaized.net/live/eds/africanews-en/25049/index.m3u8
+#EXTINF:-1 tvg-id="BloombergTV.us" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/bloomberg-tvplus.png" group-title="News",Bloomberg TV+
+https://bloomberg.com/media-manifest/streams/phoenix-us.m3u8
+#EXTINF:-1 tvg-id="CBSNews247.us" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/cbs-news-24-7.png" group-title="News",CBS News 24/7
+https://cbsn-us-vtt.cbsnstream.cbsnews.com/out/v1/ef868690d34144509eda696884bf1619/master.m3u8
+#EXTINF:-1 tvg-id="ArirangTV.kr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/arirang-tv.png" group-title="News",Arirang TV
+https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="NDTV24x7.in" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/ndtv-24x7.png" group-title="News",NDTV 24x7
+https://ndtv24x7elemarchana.akamaized.net/hls/live/2003678/ndtv24x7/master.m3u8
+#EXTINF:-1 tvg-id="CGTN.cn" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/cgtn.png" group-title="News",CGTN
+https://english-livebkali.cgtn.com/live/encgtn.m3u8
+#EXTINF:-1 tvg-id="UNWebTV.us" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/un-web-tv.png" group-title="News",UN Web TV
+https://cdnapi.kaltura.com/p/2503451/sp/250345100/playManifest/entryId/1_gb6tjmle/protocol/https/format/applehttp/a.m3u8
+#EXTINF:-1 tvg-id="France24.fr@French" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/france-24-francais.png" group-title="News",France 24 Français
+https://live.france24.com/hls/live/2037179-b/F24_FR_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-id="France24.fr@Spanish" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/france-24-espanol.png" group-title="News",France 24 Español
+https://live.france24.com/hls/live/2037220-b/F24_ES_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-id="France24.fr@Arabic" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/france-24-arabic.png" group-title="News",France 24 Arabic
+https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-id="AlJazeera.qa@Arabic" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/al-jazeera-arabic.png" group-title="News",Al Jazeera Arabic
+https://live-hls-web-aja.getaj.net/AJA/index.m3u8
+#EXTINF:-1 tvg-id="EuronewsGerman.fr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/euronews-deutsch.png" group-title="News",Euronews Deutsch
+https://cdn-euronews.akamaized.net/live/eds/euronews-de/25027/index.m3u8
+#EXTINF:-1 tvg-id="EuronewsFrench.fr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/euronews-francais.png" group-title="News",Euronews Français
+https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8
+#EXTINF:-1 tvg-id="tagesschau24.de" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/tagesschau-24.png" group-title="News",Tagesschau 24
+https://tagesschau.akamaized.net/hls/live/2020115/tagesschau/tagesschau_1/master.m3u8
+#EXTINF:-1 tvg-id="24Horas.es" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/canal-24-horas.png" group-title="News",Canal 24 Horas
+https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8
+#EXTINF:-1 tvg-id="TRTHaber.tr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/trt-haber.png" group-title="News",TRT Haber
+https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="ERTNews.gr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/ert-news.png" group-title="News",ERT News
+https://ert-ucdn.broadpeak-aas.com/bpk-tv/ERTNews/default/index.m3u8
+#EXTINF:-1 tvg-id="TVRInfo.ro" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/tvr-info.png" group-title="News",TVR Info
+https://tvr-info.lg.mncdn.com/tvrinfo/smil:tvrinfo.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="DasErste.de" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/das-erste.png" group-title="General",Das Erste
+https://daserste-live.ard-mcdn.de/daserste/live/hls/int/master.m3u8
+#EXTINF:-1 tvg-id="ETV.ee" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/etv.png" group-title="General",ETV
+https://sb.err.ee/live/etv.m3u8
+#EXTINF:-1 tvg-id="ETVPlus.ee" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/etvplus.png" group-title="General",ETV+
+https://sb.err.ee/live/etvpluss.m3u8
+#EXTINF:-1 tvg-id="LTV7.lv" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/ltv7.png" group-title="General",LTV7
+https://lsm.eu.cdns-redge.media/livehls/o2/lsm-live/live/ltv7_pasaule/live.livx/playlist.m3u8
+#EXTINF:-1 tvg-id="LRTLituanica.lt" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/lrt-lituanica.png" group-title="General",LRT Lituanica
+https://stream-live.lrt.lt/lituanica/master.m3u8
+#EXTINF:-1 tvg-id="Moldova1.md" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/moldova-1.png" group-title="General",Moldova 1
+https://v0.trm.md/static/streaming-playlists/hls/9b79338b-1870-4cd7-91d4-0f6ce5cac7ca/master.m3u8
+#EXTINF:-1 tvg-id="Moldova2.md" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/moldova-2.png" group-title="General",Moldova 2
+https://v0.trm.md/static/streaming-playlists/hls/d5fafab0-9c37-4746-9e7a-b2d6c0427015/master.m3u8
+#EXTINF:-1 tvg-id="TVRInternational.ro" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/tvr-international.png" group-title="General",TVR International
+https://tvr-international.lg.mncdn.com/tvrinternational/smil:tvrinternational.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="TVRMoldova.md" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/tvr-moldova.png" group-title="General",TVR Moldova
+https://tvr-moldova.lg.mncdn.com/tvrmoldova/smil:tvrmoldova.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="TRTAvaz.tr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/trt-avaz.png" group-title="General",TRT Avaz
+https://tv-trtavaz.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TRTTurk.tr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/trt-turk.png" group-title="General",TRT Türk
+https://tv-trtturk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="Qazaqstan.kz" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/qazaqstan.png" group-title="General",Qazaqstan
+https://qazaqstantv-stream.qazcdn.com/qazaqstantv/qazaqstantv/playlist.m3u8
+#EXTINF:-1 tvg-id="JibekJoly.kz" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/jibek-joly.png" group-title="General",Jibek Joly
+https://stream.qazcdn.net/ex6r514/jjtv/playlist.m3u8
+#EXTINF:-1 tvg-id="TVBrasil.br" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/tv-brasil.png" group-title="General",TV Brasil
+https://tvbrasil-stream.ebc.com.br/index.m3u8
+#EXTINF:-1 tvg-id="CGTNDocumentary.cn" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/cgtn-documentary.png" group-title="Documentary",CGTN Documentary
+https://english-livebkali.cgtn.com/live/doccgtn.m3u8
+#EXTINF:-1 tvg-id="BloombergOriginals.us" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/bloomberg-originals.png" group-title="Documentary",Bloomberg Originals
+https://bloomberg.com/media-manifest/streams/qt.m3u8
+#EXTINF:-1 tvg-id="RedBullTV.at" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/red-bull-tv.png" group-title="Sports",Red Bull TV
+https://freqsyndlin.redbull.com/644/vizio/hls/master/playlist.m3u8
+#EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/trt-muzik.png" group-title="Music",TRT Müzik
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="LRTOpus.lt" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/lrt-opus.png" group-title="Music",LRT Opus
+https://stream-live.lrt.lt/opus/master.m3u8
+#EXTINF:-1 tvg-id="LRTKlasika.lt" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/lrt-klasika.png" group-title="Music",LRT Klasika
+https://stream-live.lrt.lt/klasika/master.m3u8
+#EXTINF:-1 tvg-id="TRTCocuk.tr" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/trt-cocuk.png" group-title="Kids",TRT Çocuk
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="KiKA.de" tvg-logo="https://raw.githubusercontent.com/edik44/elara_player/main/playlists/logos/kika.png" group-title="Kids",KiKA
+https://kikahls.akamaized.net/hls/live/2022690/livetvkika_ww/master.m3u8
