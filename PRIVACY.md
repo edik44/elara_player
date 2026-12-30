@@ -1,6 +1,6 @@
 # Политика конфиденциальности · ELARA IPTV Player
 
-Дата: 25 декабря 2026 г.
+Дата: 29 декабря 2026 г.
 
 ELARA IPTV Player (далее — «плеер») — приложение для телевизоров LG webOS и Samsung (тестовая версия), устройств
 Android и компьютеров с Windows, которое воспроизводит плейлисты IPTV, указанные пользователем. Разработчик — edik44, почта elaraplayer@gmail.com.
@@ -16,7 +16,8 @@ Android и компьютеров с Windows, которое воспроизв�
 - результаты проверки каналов и сети.
 
 Эти данные не передаются разработчику и никому другому. Исключения — только по вашей просьбе: плейлисты с сайта
-(«Плейлисты по коду») и зашифрованная копия на время переустановки на Samsung («Samsung: тестовая версия и переустановка»).
+(«Плейлисты по коду»), перенос на другое устройство («Перенос плейлистов и настроек») и зашифрованная копия на время
+переустановки на Samsung («Samsung: тестовая версия и переустановка»).
 Пункт «Забыть всё» в настройках удаляет их.
 Удаление приложения удаляет их полностью.
 
@@ -46,8 +47,8 @@ Android и компьютеров с Windows, которое воспроизв�
   телевизоре, плейлистах и просмотре ничего не передаётся; IP-адрес сервер не сохраняет, только общее число скачиваний за
   день. Выключается: Настройки → «О плеере» → «Обновлять само» — «Выкл». В плеере из LG Content Store этого нет.
 
-Если вы не пользуетесь описаниями фильмов, логотипами ELARA, обновлением плеера и демо-плейлистом (выше) и функцией «Плейлисты
-по коду» (ниже), плеер не обращается к серверу разработчика (на Samsung есть ещё один запрос — он описан ниже, в разделе про Samsung): разработчик не получает ваш IP-адрес, адреса плейлистов, список каналов или
+Если вы не пользуетесь описаниями фильмов, логотипами ELARA, обновлением плеера и демо-плейлистом (выше) и функциями «Плейлисты
+по коду» и «Перенос плейлистов и настроек» (ниже), плеер не обращается к серверу разработчика (на Samsung есть ещё один запрос — он описан ниже, в разделе про Samsung): разработчик не получает ваш IP-адрес, адреса плейлистов, список каналов или
 историю просмотра. При запросе описания или логотипов сервер видит IP-адрес, но не сохраняет его (для описаний —
 только в памяти, для ограничения частоты запросов); адреса плейлистов и список каналов при этом не передаются.
 
@@ -55,7 +56,7 @@ Android и компьютеров с Windows, которое воспроизв�
 
 Необязательная функция: плейлист добавляется на сайте elaraplayer.com с телефона или компьютера, а плеер
 получает его сам. Плеер обращается к серверу elaraplayer.com **только после того, как вы нажали
-«Получить код»**, и потом — чтобы забрать плейлисты с сайта (при запуске и раз в несколько минут).
+«Получить код»** или воспользовались переносом (ниже), и потом — чтобы забрать плейлисты с сайта (при запуске и раз в несколько минут).
 
 Сервер хранит:
 
@@ -84,15 +85,30 @@ Android и компьютеров с Windows, которое воспроизв�
 вместе с плейлистом.
 <!--/vod-->
 
-Сервер не получает ваши собственные плейлисты из плеера, избранное, список каналов, историю просмотра,
+Сервер не получает ваши собственные плейлисты из плеера, избранное, список каналов (кроме переноса, о нём ниже), историю просмотра,
 MAC-адрес, серийный номер, имя, почту или местоположение. Журналы запросов не ведутся; IP-адрес используется
 только в памяти сервера для ограничения числа попыток и не записывается. Соединение шифруется (HTTPS).
+Исключение — телевизоры LG: если защищённое соединение с сайтом не открывается, плеер повторяет запрос по обычному (HTTP);
+перенос плейлистов так работает только на webOS 5 и ниже (телевизоры до 2020 года).
 Сервер арендован у Hetzner Online GmbH, дата-центр в Финляндии (ЕС). Данные не продаются и не передаются
 третьим лицам.
 
 Удаление: кнопка «Удалить с сервера» на странице устройства на сайте (плейлисты на устройстве остаются, но
 больше не обновляются с сайта); «Забыть всё» в настройках плеера (удаляет и на сервере, и на устройстве);
 автоматически — если устройство не выходило на связь год (без плейлистов — 30 дней); по почте.
+
+## Перенос плейлистов и настроек
+
+Необязательная функция: плейлисты и настройки переходят с одного вашего устройства на другое по коду из 6 цифр или в файл через
+elaraplayer.com/transfer. Когда вы нажимаете «Отправить», плеер передаёт на сервер ваши плейлисты (ссылки, медиатеку с логином и
+паролем, с версии 1.2.7 — и текст плейлистов, добавленных файлом), избранное, порядок и скрытие каналов, настройки каналов и
+плеера. PIN-код и родительский контроль не передаются. Данные лежат на сервере в открытом виде, пока их не заберёт другое
+устройство или страница сайта, но не дольше 10 минут (если в эту минуту идёт получение — до его конца), и затем стираются; в резервные
+копии они не попадают. Код срабатывает один раз. Файл с сайта сохраняется только у вас.
+
+При первом переносе устройство регистрируется на сервере так же, как при «Получить код»: остаются случайный идентификатор, модель,
+версии системы и плеера и отпечаток установки, а плеер раз в несколько минут спрашивает сайт, нет ли для него плейлистов. Что именно
+хранится и как это удалить — в разделе «Плейлисты по коду».
 
 ## Samsung: тестовая версия и переустановка
 
@@ -146,7 +162,8 @@ IP-адрес, модель телефона и версию Android. Пропу
 ## Сайт
 
 Посещения страниц сайта, переходы в магазины и на зеркала и скачивания файлов считаются по дням: вместо IP-адреса хранится
-хэш, который меняется каждый день, не дольше 90 дней (в резервных копиях базы — дольше).
+хэш, который меняется каждый день, не дольше 90 дней (в резервных копиях базы — дольше). У скачиваний столько же хранятся час, название браузера и системы и
+сайт, с которого пришли, — отдельно, без адреса и хэша.
 
 ## Аналитика и реклама
 
@@ -159,7 +176,10 @@ IP-адрес, модель телефона и версию Android. Пропу
 Android:
 
 - Интернет — для загрузки плейлистов, программы передач и видео.
-- Состояние сети — чтобы показать DNS текущей сети в разделе «Сеть» настроек.
+- Состояние сети — чтобы показать DNS текущей сети в разделе «Сеть» настроек и дождаться сети при запуске.
+- Запуск при включении устройства и «Поверх других приложений» — только для настройки «Запускать при включении» на
+  телевизоре и приставке. По умолчанию она выключена. Второе разрешение вы даёте сами в настройках Android; без него
+  новые версии Android не открывают приложение при включении. Поверх других программ плеер ничего не показывает.
 
 Плеер не запрашивает доступ к файлам, камере, микрофону, контактам или местоположению.
 
@@ -183,7 +203,7 @@ elaraplayer@gmail.com · Telegram t.me/elara_player
 
 # Privacy Policy · ELARA IPTV Player
 
-Effective: 25 December 2026
+Effective: 29 December 2026
 
 ELARA IPTV Player (the "player") is an application for LG webOS and Samsung TVs (test version), Android devices and Windows
 computers that plays IPTV playlists supplied by the user. Developer: edik44, elaraplayer@gmail.com.
@@ -191,8 +211,8 @@ computers that plays IPTV playlists supplied by the user. Developer: edik44, ela
 **Data stored on your device only** (the app's localStorage and IndexedDB; on Windows — in the user's profile folder): playlist and EPG addresses you
 entered and their cached copies; favourites, channel order and hidden items, channel and app settings; the
 parental-control PIN as a hash; channel and network check results. None of this is sent to the developer or
-anyone else, except at your request: playlists from the site ("Playlists by code") and the encrypted copy made while
-reinstalling on Samsung (both below). "Forget everything" in Settings deletes it; uninstalling the app deletes it completely.
+anyone else, except at your request: playlists from the site ("Playlists by code"), a transfer to another device and the
+encrypted copy made while reinstalling on Samsung (all below). "Forget everything" in Settings deletes it; uninstalling the app deletes it completely.
 
 **Network access**: the player connects only to the addresses in your playlist (to download it and play
 channels), to the EPG address from the playlist or chosen by you (including catalogue entries epg.one and
@@ -214,13 +234,13 @@ requests the number of the latest version and downloads it if it is newer. If th
 takes them from GitHub (GitHub then sees your IP address). Once a new version is downloaded, the player tells the site so once:
 the version number and where it came from, for the download counter. Nothing about the TV, playlists or viewing is sent; the
 server does not store the IP address, only the total number of downloads per day. Turn it off in Settings → "About" → "Update automatically" — "Off".
-Apart from these and "Playlists by code" (below; on Samsung there is one more request, see the Samsung section), the player does not
+Apart from these, "Playlists by code" and "Transfer of playlists and settings" (below; on Samsung there is one more request, see the Samsung section), the player does not
 contact the developer's server, and the developer does not receive your IP address, playlist addresses, channel list or
 viewing history; descriptions, logos and updates do not send playlist addresses or the channel list either.
 
 **Playlists by code (Android from version 1.1.0, LG webOS and Windows from version 1.2.1, Samsung)** is optional: you add a playlist on elaraplayer.com from a
 phone or computer and the player fetches it. The player contacts elaraplayer.com only after you press
-"Get code", and then to fetch the site playlists (at start and every few minutes). The server stores a random
+"Get code" or use a transfer (below), and then to fetch the site playlists (at start and every few minutes). The server stores a random
 device ID and its secret key (hashed); an install fingerprint — a hash of the device's persistent identifier (Android ID,
 LGUDID or DUID) so that the site recognises the same device after the player is reinstalled and restores its playlists (the
 identifier itself is never sent); a random display ID (like AC:5A:F0:22:04:81, not the MAC address); the
@@ -228,10 +248,11 @@ device type and model (e.g. "Android TV", "Xiaomi MIBOX4" or "LG 55QNED863QA"), 
 the site) and last contact date; playlists added on the site (name, link, EPG link); notes on devices if you write them in "My devices" on the
 site (visible only to your browser and to anyone who opens your access key); and browser links (the site cookie,
 a random key stored hashed, 1 year; a second cookie, "lg", keeps the chosen site language). On Windows the install fingerprint, computer model and system
-version are not sent — only the device type and the player version. It does not receive your own playlists from the
-player, favourites, channel list, viewing history, MAC address, serial number, name, e-mail or location. No request
+version are not sent — only the device type and the player version. Apart from a transfer (see below), it does not
+receive your own playlists from the player, favourites, channel list, viewing history, MAC address, serial number, name, e-mail or location. No request
 logs are kept; the IP address is used only in server memory for rate limiting and is not stored. The
-connection is encrypted (HTTPS). The server is rented from Hetzner Online GmbH, data centre in Finland (EU).
+connection is encrypted (HTTPS). The exception is LG TVs: if a secure connection to the site cannot be opened, the player repeats the
+request over plain HTTP; for the transfer of playlists this applies only to webOS 5 and lower (TVs up to 2020). The server is rented from Hetzner Online GmbH, data centre in Finland (EU).
 The data is not sold or shared with third parties. Deletion: "Delete from server" on the device page of the
 site (playlists stay on the device but are no longer updated); "Forget everything" in the player settings (deletes
 on the server and on the device); automatically after a year without contact (30 days without
@@ -245,6 +266,16 @@ The player stores the media library address, login and password on the device an
 media-library server. When you transfer playlists to another device by code or by file (the code works once and
 for 10 minutes), they are transferred together with the playlist.
 <!--/vod-->
+
+**Transfer of playlists and settings** is optional: playlists and settings move from one device of yours to another by a 6-digit code or, through
+elaraplayer.com/transfer, as a file. When you press "Send", the player sends the server your playlists (links, the media library with its
+login and password and, from version 1.2.7, the text of playlists added from a file), favourites, channel order and hidden channels,
+channel and player settings. The PIN and parental control are not sent. The data stays on the server unencrypted until the other device
+or the site page takes it, but no longer than 10 minutes (if it is being received at that minute — until that is finished), and is then
+erased; it is not included in backups. The code works once. The file saved from the site stays only with you. With the first transfer
+the device is registered on the server just as with "Get code": a random ID, the model, the system and player versions and the install
+fingerprint remain there, and the player asks the site every few minutes whether it has playlists. What is stored and how to delete it
+is described under "Playlists by code".
 
 **Samsung: test version and reinstalling.** On Samsung TVs a new version installs only after the old one is removed, and the TV
 erases the player's data. The computer and phone installers ask whether to save playlists and settings through elaraplayer.com. If you
@@ -290,14 +321,18 @@ Apps2Samsung, which it takes from its authors' GitHub page; the certificate stay
 AppData\Roaming\Apps2Samsung. The installer tells the developer nothing about this.
 
 **Site visits**, clicks to stores and mirrors and file downloads are counted per day: instead of the IP address a hash that
-changes every day is kept, for no longer than 90 days (longer in backup copies of the database).
+changes every day is kept, for no longer than 90 days (longer in backup copies of the database). For downloads, the hour, the name of the browser and
+system and the site you came from are kept for the same time, separately, without the address or the hash.
 
 **No analytics, trackers, ads or purchases.** The "Support the project" window shows the project page
 address and, in versions downloaded from the site, links and QR codes of payment services. The player itself never
 contacts them and knows nothing about payments; opening them is your own action in a browser.
 
 **Android permissions**: Internet (playlists, EPG, video) and network state (to show the current DNS in
-Settings → Network). No access to files, camera, microphone, contacts or location is requested.
+Settings → Network and to wait for the network at startup). Start on boot and "Display over other apps" are used only by
+the "Start when the TV turns on" setting on TVs and TV boxes, which is off by default. You grant the second permission yourself in
+the Android settings; without it newer Android versions do not open an app at power-on. The player never shows anything
+over other apps. No access to files, camera, microphone, contacts or location is requested.
 
 **Windows**: a regular desktop program. If ffmpeg or VLC is installed on the computer, the player can launch them and
 passes them the address of the channel being opened; it never downloads them.

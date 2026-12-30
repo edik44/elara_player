@@ -41,7 +41,7 @@ Website: [elaraplayer.com](https://elaraplayer.com)
 there, it is installed through *Developer Mode* — LG's official way to test apps. Which version to pick (main, 720p,
 webOS 3) is explained at [elaraplayer.com/lg](https://elaraplayer.com/lg).
 
-TVs from 2016–2017 (webOS 3) have a separate test version; new features come there later.
+TVs from 2016–2017 (webOS 3) have a separate test version: no guide grid and no program descriptions.
 
 *One-file install (Windows 10 and 11).* The [`install_elara_lg.bat`](lg/install_elara_lg.bat) script connects to the TV,
 picks the right version and installs the player. The archive with the script and a guide:
@@ -61,8 +61,8 @@ Good to know:
   [here](lg/install_elara_lg.bat) before running it.
 - Apps installed via Developer Mode work while the session lasts — up to 1000 hours. Extend it with the *EXTEND*
   button in the Developer Mode app: when the session ends, the TV removes the player.
-- From version 1.2.6 the player for webOS 4 and newer updates itself (it can be turned off in Settings → About). To update
-  an older version or the player for webOS 3, run the file again.
+- The player updates itself: on webOS 4 and newer from version 1.2.6, on webOS 3 from 1.2.7 (it can be turned off in
+  Settings → About). To update an older version, run the file again.
 
 *From an Android phone, no computer needed:* the "ELARA Installer LG" app — the `elara-lg-installer_….apk` file from
 [Releases](https://github.com/edik44/elara_player/releases).
